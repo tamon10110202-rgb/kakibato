@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf-8><meta name=robots content=noindex><body style="margin:0;background:#222;color:#fff;font:10px monospace"><canvas id=c></canvas><pre id=o>wait</pre><script>
+const X=l=>(l+180)/360,Y=b=>(1-Math.asinh(Math.tan(b*Math.PI/180))/Math.PI)/2,lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;
+const z=+(location.hash.slice(1)||14),n=2**z,x0=Math.floor(X(138.95)*n),x1=Math.floor(X(139.27)*n),y0=Math.floor(Y(37.74)*n),y1=Math.floor(Y(37.50)*n),S=z==14?72:z==13?144:288,c=document.getElementById('c');c.width=(x1-x0+1)*S;c.height=(y1-y0+1)*S;const g=c.getContext('2d');
+const t=document.createElement('canvas');t.width=t.height=256;const tx=t.getContext('2d',{willReadFrequently:true});const H={},P=[];
+const load=(x,y)=>new Promise(r=>{const i=new Image;i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/${z}/${x}/${y}.jpg`});
+(async()=>{const js=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)js.push([x,y]);const rows={};
+const w=async()=>{while(js.length){const[x,y]=js.shift(),i=await load(x,y);if(!i)continue;g.drawImage(i,(x-x0)*S,(y-y0)*S,S,S);tx.drawImage(i,0,0);const d=tx.getImageData(0,0,256,256).data,h=[[],[],[]].map(()=>new Uint32Array(256));for(let q=0;q<65536;q+=3){const px=q&255,py=q>>8,lo=(x+px/256)/n*360-180,la=lat((y+py/256)/n),k=Math.floor(la*12)+','+Math.floor(lo*8);const C=H[k]||(H[k]=[0,1,2].map(()=>new Uint32Array(256)));for(let e=0;e<3;e++){C[e][d[q*4+e]]++;h[e][d[q*4+e]]++}}(rows[y]||(rows[y]={}))[x]=pc(h,.01).join('/')}};
+const pc=(h,p)=>h.map(a=>{let s=0,t=0;for(const v of a)s+=v;for(let i=0;i<256;i++){t+=a[i];if(t>=s*p)return i}});
+await Promise.all([...Array(10)].map(w));let o='CELL lat lon  p1 p5 p50 p95 p99\n';for(const k in H){const[a,b]=k.split(',').map(Number);o+=(a/12).toFixed(4)+' '+(b/8).toFixed(3)+'  '+[.01,.05,.5,.95,.99].map(p=>pc(H[k],p).join('/')).join('  ')+'\n'}
+o+='TILE p1 x0='+x0+' y0='+y0+'\n';for(const y in rows)o+=y+': '+Object.keys(rows[y]).map(x=>rows[y][x]).join(' ')+'\n';
+g.strokeStyle='#f0f';for(let a=Math.ceil(37.5*12);a<=37.74*12;a++){const yy=(Y(a/12)*n-y0)*S;g.strokeRect(0,yy,c.width,0)}for(let b=Math.ceil(138.95*8);b<=139.27*8;b++){const xx=(X(b/8)*n-x0)*S;g.strokeRect(xx,0,0,c.height)}
+document.getElementById('o').textContent=o})()
+</script>
