@@ -33,7 +33,6 @@ h1{font-size:clamp(34px,5.4vw,64px)}h2{font-size:clamp(27px,3.4vw,42px)}
 .end h2{margin-bottom:28px}
 dl{margin:0;display:grid;grid-template-columns:9em minmax(0,1fr);border-top:1px solid #cdd5d8}dt,dd{margin:0;padding:16px 0;border-bottom:1px solid #cdd5d8}dt{font-weight:700}
 @media(max-width:600px){dl{grid-template-columns:6.5em minmax(0,1fr)}}
-.todo{color:#8a5a00}
 .off{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.off strong{display:block;font-size:26px;white-space:nowrap}@media(max-width:760px){.off{grid-template-columns:1fr}}
 .dk{background:#0f2530;color:#fff}.end .btn{backdrop-filter:none}
 footer{background:#0b1216;color:#c9d3d7;font-size:13px;padding:32px max(4vw,20px) 90px}
@@ -57,7 +56,7 @@ footer{background:#0b1216;color:#c9d3d7;font-size:13px;padding:32px max(4vw,20px
 <header><div class="logo">アイウィル</div><nav><a href="#s1">事業</a><a href="#company">会社</a><a href="#recruit">採用</a><a href="#contact">お問い合わせ</a></nav></header>
 <main id="main"></main>
 <div class="end">
-<section id="company"><div class="in"><h2>会社概要</h2><dl><dt>会社名</dt><dd>株式会社アイウィル</dd><dt>本社</dt><dd>〒959-1313 新潟県加茂市幸町一丁目16番28号</dd><dt>営業所</dt><dd>新潟営業所、仙台営業所</dd><dt>事業内容</dt><dd>建設コンサルタント事業、建設工事業、飲食事業</dd><dt>営業時間</dt><dd>8:30〜17:30</dd><dt>代表・設立</dt><dd class="todo">いただいた情報を掲載</dd><dt>許可・資格</dt><dd class="todo">いただいた情報を掲載</dd></dl></div></section>
+<section id="company"><div class="in"><h2>会社概要</h2><dl><dt>会社名</dt><dd>株式会社アイウィル</dd><dt>本社</dt><dd>〒959-1313 新潟県加茂市幸町一丁目16番28号</dd><dt>営業所</dt><dd>新潟営業所、仙台営業所</dd><dt>事業内容</dt><dd>建設コンサルタント事業、建設工事業、飲食事業</dd><dt>営業時間</dt><dd>8:30〜17:30</dd></dl></div></section>
 <section id="recruit" class="dk"><div class="in"><h2>この街を、上から見る仕事。</h2><p style="max-width:36em">ドローンとレーザースキャナで現場を測り、3次元のデータに仕上げます。加茂・新潟・仙台の拠点から現場へ向かいます。</p><p style="margin-top:28px"><a class="btn" href="https://k-iwill.jp/recruit/">採用情報を見る</a></p></div></section>
 <section id="contact"><div class="in"><h2>お問い合わせ</h2><div class="off"><div>本社（加茂市）<strong>0256-53-6117</strong></div><div>新潟営業所<strong>025-288-1882</strong></div><div>仙台営業所<strong>022-794-8153</strong></div></div><p style="margin-top:32px"><a class="btn" style="color:#10191e;border-color:#10191e" href="https://k-iwill.jp/contact/">お問い合わせフォームへ</a></p></div></section>
 <footer>株式会社アイウィル様へのご提案用デモ（I will BASE制作、公式サイトではありません）。紹介場所は事業の説明のために選んだもので、施工実績を示すものではありません。建物の高さは推定です。<br>航空写真・地形・建物：地理院タイル（全国最新写真、標高タイル）と国土地理院ベクトルタイル提供実験を加工して作成。GRUS画像（© Axelspace）</footer></div>
@@ -90,9 +89,9 @@ function SoftRenderer(cv){const cx=cv.getContext('2d');let W=0,H=0,pr=1,z,ti,bu,
   for(let y=0;y<H/4+1;y++)for(let x=0;x<sw;x++){const d=ray(x*4,y*4),l=Math.hypot(...d);G.sky(d[0]/l,d[1]/l,d[2]/l,col,mix,ss,fb);sk.set(col,(y*sw+x)*3)}
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const o=y*W+x,k=ti[o];if(k<0){const i=x>>2,j=y>>2,f=(x&3)/4,g=(y&3)/4,a=(j*sw+i)*3,b=a+sw*3;for(let c=0;c<3;c++)D[o*4+c]=255*mix(mix(sk[a+c],sk[a+3+c],f),mix(sk[b+c],sk[b+3+c],f),g);D[o*4+3]=255;continue}
    const r=ray(x,y),w=z[o],wx=cp.x+r[0]*w,wz=cp.z+r[2]*w,l=Math.hypot(r[0],r[1],r[2]);tex(px[k],bu[o],bv[o]);G.ground(o3,bs[o],bw[o],col,mix,shown[k]);
-   if(R>1){const d=Math.hypot(wx-ux,wz-uz),K=1-ss(R-30,R,d);if(K>0){col[0]=mix(col[0],col[0]*.3+.01,K);col[1]=mix(col[1],col[1]*.3+.022,K);col[2]=mix(col[2],col[2]*.3+.03,K)}}
+   if(R>1){const d=Math.hypot(wx-ux,wz-uz),K=1-ss(R-30,R,d);if(K>0){col[0]=mix(col[0],col[0]*.17+.01,K);col[1]=mix(col[1],col[1]*.17+.02,K);col[2]=mix(col[2],col[2]*.17+.028,K)}}
    G.haze(col,l*w,(r[0]*-.5+r[1]*.1+r[2]*.6)/l/hl,mix);for(let c=0;c<3;c++)D[o*4+c]=255*col[c];D[o*4+3]=255}
-  if(R>1)shown.forEach((n,k)=>{if(!n.p||!n.p.visible)return;const p=n.p.geometry.attributes.position.array,uv=n.p.geometry.attributes.uv.array,N=n.p.geometry.drawRange.count|0;for(let i=0;i<N;i++){const x=p[i*3]+n.X,y=p[i*3+1],q=p[i*3+2]+n.Z;if(Math.hypot(x-ux,q-uz)>R)continue;const c=V[2]*x+V[6]*y+V[10]*q+V[14],w=-c;if(w<2)continue;const X=((P[0]*(V[0]*x+V[4]*y+V[8]*q+V[12])+P[8]*c)/w*.5+.5)*W,Y=(.5-(P[5]*(V[1]*x+V[5]*y+V[9]*q+V[13])+P[9]*c)/w*.5)*H,s=Math.min(3.8,Math.max(1.3,U.uPx.value*3.4/w));if(X<0||Y<0||X>=W||Y>=H)continue;tex(px[k],uv[i*2],uv[i*2+1]);G.point(o3,y,col,mix,U);G.haze(col,w,0,mix);for(let b=Math.round(Y-s/2);b<Y+s/2-.4;b++)for(let a=Math.round(X-s/2);a<X+s/2-.4;a++){if(a<0||b<0||a>=W||b>=H)continue;const o=b*W+a;if(w<z[o]*1.004+1){if(w<z[o])z[o]=w;for(let c=0;c<3;c++)D[o*4+c]=255*col[c]}}}});
+  if(R>1)shown.forEach((n,k)=>{if(!n.p||!n.p.visible)return;const p=n.p.geometry.attributes.position.array,uv=n.p.geometry.attributes.uv.array,N=n.p.geometry.drawRange.count|0;for(let i=0;i<N;i++){const x=p[i*3]+n.X,y=p[i*3+1],q=p[i*3+2]+n.Z;if(Math.hypot(x-ux,q-uz)>R)continue;const c=V[2]*x+V[6]*y+V[10]*q+V[14],w=-c;if(w<2)continue;const X=((P[0]*(V[0]*x+V[4]*y+V[8]*q+V[12])+P[8]*c)/w*.5+.5)*W,Y=(.5-(P[5]*(V[1]*x+V[5]*y+V[9]*q+V[13])+P[9]*c)/w*.5)*H,s=Math.min(3.4,Math.max(1.2,U.uPx.value*2.7/w));if(X<0||Y<0||X>=W||Y>=H)continue;tex(px[k],uv[i*2],uv[i*2+1]);G.point(o3,y,col,mix,U);G.haze(col,w,0,mix);for(let b=Math.round(Y-s/2);b<Y+s/2-.4;b++)for(let a=Math.round(X-s/2);a<X+s/2-.4;a++){if(a<0||b<0||a>=W||b>=H)continue;const o=b*W+a;if(w<z[o]*1.004+1){if(w<z[o])z[o]=w;for(let c=0;c<3;c++)D[o*4+c]=255*col[c]}}}});
   cx.putImageData(im,0,0)}}}
 {
 const $=i=>document.getElementById(i),T=THREE,MOB=matchMedia('(pointer:coarse)').matches||innerWidth<700,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -104,7 +103,7 @@ const S=[
 {t:'3次元測量',pl:'加茂駅前',p:'建物も設備も、レーザースキャナで形のまま記録。図面のない設備も立体のモデルにします。',l:'レーザースキャナ測量　配管モデリング　3次元モデリング',at:[139.0496,37.6592],d:520,hd:140,pi:-36},
 {t:'ドローン測量',pl:'加茂の山あい',p:'人が入りにくい斜面も、空から短時間でとらえます。写真を重ね、地形を点群データに変えます。',l:'空中写真測量（UAV）　UAV動画撮影',at:[139.0722,37.6701],d:1250,hd:75,pi:-25,scan:0},
 {t:'ICT測量・土木設計',pl:'下条川ダム周辺',p:'起伏の大きな土地も、高さで色分けすれば一目でわかります。測った地形から3次元の設計データを作ります。',l:'3次元設計データ作成　工事測量　土木設計　施工管理',at:[139.0640,37.6393],d:1300,hd:165,pi:-28,scan:1},
-{t:'建設工事',pl:'国道403号沿い',p:'測って終わりではなく、つくるところまで。測量を知る会社が施工も手がけます。',l:'土木　管　舗装　造園　解体',at:[139.0361,37.6678],d:760,hd:305,pi:-30},
+{t:'建設工事',pl:'国道403号沿い',p:'測って終わりではなく、つくるところまで。測量を知る会社が施工も手がけます。',l:'土木　管　舗装　造園　解体',at:[139.0437,37.6733],d:700,hd:318,pi:-27},
 {t:'加茂から、現場へ。',pl:'本社',p:'本社は加茂市幸町。新潟と仙台の営業所からもうかがいます。',at:[139.043015,37.664822],d:460,hd:128,pi:-40}];
 $('main').innerHTML=S.map((s,i)=>`<section class="s" id="s${i}"><div>${s.hero?`<h1>${s.t}</h1>`:`<h2>${s.t}</h2>`}<p>${s.p}</p>${s.l?`<p class="li">${s.l}</p>`:''}${s.hero||i==S.length-1?`<div class="row"><button class="pri" data-fly>自分で操縦する</button>${s.hero?'<a class="btn" href="#s1">空から見る</a>':'<a class="btn" href="#contact">相談する</a>'}</div>`:''}</div></section>`).join('');
 let ren,soft=false;try{if(/soft/.test(location.hash))throw 0;ren=new T.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'})}catch(e){const c=$('gl').cloneNode();$('gl').replaceWith(c);ren=SoftRenderer(c);soft=true}
@@ -133,11 +132,15 @@ const gradeS=o=>{const g=o[0]*.3+o[1]*.59+o[2]*.11;for(let e=0;e<3;e++)o[e]=g+(o
 // 撮影時期の境目（北緯37度40分）をまたいで平均しない
 const SV=my(37+40/60)*16384,SY=Math.floor(SV),SC=(SV-SY)*CL,ST=Math.ceil(SC-.5);
 const lowC=new Map(),low=(x,y)=>{const k=x+'/'+y;let o=lowC.get(k);if(!o){o=(async()=>{const[p,s]=await Promise.all([raw(14,x,y),raw(13,x>>1,y>>1)]);if(!p||!s)return null;const L=new Float32Array(CL*CL*6),q=256/CL,h=q/2,t=[0,0,0];for(let j=0;j<CL;j++)for(let i=0;i<CL;i++){const n=(j*CL+i)*6;let c=0;for(let b=0;b<q;b++){if(y==SY&&(j+(b+.5)/q<SC)!=(j<ST))continue;for(let a=0;a<q;a++){const m=((j*q+b)*256+i*q+a)*4;c++;for(let e=0;e<3;e++)L[n+e]+=p[m+e]}}for(let e=0;e<3;e++)L[n+e]/=c||1;t[0]=t[1]=t[2]=0;for(let b=0;b<h;b++)for(let a=0;a<h;a++){const m=(((y&1)*128+j*h+b)*256+(x&1)*128+i*h+a)*4;for(let e=0;e<3;e++)t[e]+=LUT[e][s[m+e]]}for(let e=0;e<3;e++)t[e]/=h*h;gradeS(t);for(let e=0;e<3;e++)L[n+3+e]=t[e]}return L})();lowC.set(k,o)}return o};
+const gC=new Map(),grid=(X,Y)=>{const k=X+'/'+Y;let o=gC.get(k);if(!o){o=(async()=>{const nb=await Promise.all([-1,0,1].flatMap(b=>[-1,0,1].map(a=>low(X+a,Y+b)))),c0=nb[4];if(!c0)return null;
+ const N=CL+4,M=CL+2,W=new Float32Array(N*N*6),G=new Float32Array(M*M*6),cl=v=>v<0?0:v>=CL?CL-1:v;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=i-2,y=j-2,a=x<0?0:x>=CL?2:1,b=y<0?0:y>=CL?2:1;let L=nb[b*3+a],ii=(x+CL)%CL,jj=(y+CL)%CL;if(!L){L=c0;ii=cl(x);jj=cl(y)}const s=(jj*CL+ii)*6,d=(j*N+i)*6;for(let e=0;e<6;e++)W[d+e]=L[s+e]}
+ const sd=y=>{const t=(Y-SY)*CL+y;return t<ST};for(let j=0;j<M;j++)for(let i=0;i<M;i++){const d=(j*M+i)*6,me=sd(j-1);let wp=0;for(let b=0;b<3;b++){const same=sd(j-2+b)==me;for(let a=0;a<3;a++){const w=(a==1?2:1)*(b==1?2:1),q=((j+b)*N+i+a)*6;if(same){wp+=w;for(let e=0;e<3;e++)G[d+e]+=W[q+e]*w}for(let e=3;e<6;e++)G[d+e]+=W[q+e]*w/16}}for(let e=0;e<3;e++)G[d+e]/=wp}return G})();gC.set(k,o);if(gC.size>120)gC.delete(gC.keys().next().value)}return o};
+// 重い画素処理は1フレームに少しずつ
+const sl=[],slot=()=>new Promise(r=>sl.push(r)),give=n=>{while(n-->0&&sl.length)sl.shift()()};
 const sc8=v=>v<0?0:v<175?v:175+72*(1-Math.exp((175-v)/72));
 async function photo(z,x,y){const p=await raw(z,x,y);if(!p)return null;const out=new Uint8Array(262144),t=[0,0,0];
- if(z<14){for(let j=0;j<256;j++)for(let i=0;i<256;i++){const m=(j*256+i)*4,n=((255-j)*256+i)*4;for(let e=0;e<3;e++)t[e]=LUT[e][p[m+e]];gradeS(t);for(let e=0;e<3;e++)out[n+e]=t[e]<0?0:t[e]>255?255:t[e];out[n+3]=255}return out}
- const f=2**(z-14),X=Math.floor(x/f),Y=Math.floor(y/f),nb=await Promise.all([-1,0,1].flatMap(b=>[-1,0,1].map(a=>low(X+a,Y+b))));const c0=nb[4];if(!c0)return null;
- const M=CL+2,G=new Float32Array(M*M*6);for(let j=0;j<M;j++)for(let i=0;i<M;i++){const a=i==0?0:i==M-1?2:1,b=j==0?0:j==M-1?2:1;let L=nb[b*3+a],ii=(i-1+CL)%CL,jj=(j-1+CL)%CL;if(!L){L=c0;ii=Math.min(CL-1,Math.max(0,i-1));jj=Math.min(CL-1,Math.max(0,j-1))}const s=(jj*CL+ii)*6,d=(j*M+i)*6;for(let e=0;e<6;e++)G[d+e]=L[s+e]}
+ if(z<14){await slot();for(let j=0;j<256;j++)for(let i=0;i<256;i++){const m=(j*256+i)*4,n=((255-j)*256+i)*4;for(let e=0;e<3;e++)t[e]=LUT[e][p[m+e]];gradeS(t);for(let e=0;e<3;e++)out[n+e]=t[e]<0?0:t[e]>255?255:t[e];out[n+3]=255}return out}
+ const f=2**(z-14),X=Math.floor(x/f),Y=Math.floor(y/f),G=await grid(X,Y);if(!G)return null;const M=CL+2;await slot();
  const ou=(x-X*f)/f*CL,ov=(y-Y*f)/f*CL,st=CL/f/256;for(let j=0;j<256;j++){const v=ov+(j+.5)*st+.5,vj=v|0,g=v-vj,sm=Y==SY,tp=sm&&v-.5<SC,r0=sm?(tp?Math.min(vj,ST):Math.max(vj,ST+1)):vj,r1=sm?(tp?Math.min(vj+1,ST):Math.max(vj+1,ST+1)):vj+1;for(let i=0;i<256;i++){const u=ou+(i+.5)*st+.5,ui=u|0,h=u-ui,q=(vj*M+ui)*6,A=(1-h)*(1-g),B=h*(1-g),C=(1-h)*g,D=h*g,m=(j*256+i)*4,n=((255-j)*256+i)*4;const Q=(r0*M+ui)*6,R=(r1*M+ui)*6,pl=e=>G[Q+e]*A+G[Q+6+e]*B+G[R+e]*C+G[R+6+e]*D,at=e=>G[q+e]*A+G[q+6+e]*B+G[q+M*6+e]*C+G[q+M*6+6+e]*D;const s0=at(3),s1=at(4),s2=at(5),k=Math.min(1.08,.62+(s0+s1+s2)/765*1.2);const d0=p[m]-pl(0),d1=p[m+1]-pl(1),d2=p[m+2]-pl(2),l=d0*.3+d1*.59+d2*.11;const o0=s0+(l+(d0-l)*.9)*k,o1=s1+(l+(d1-l)*.9)*k,o2=s2+(l+(d2-l)*.9)*k;out[n]=sc8(o0);out[n+1]=sc8(o1);out[n+2]=sc8(o2);out[n+3]=255}}
  return out}
 const samp=(a,u,v)=>{u=Math.min(255,Math.max(0,u*256-.5));v=Math.min(255,Math.max(0,v*256-.5));const i=Math.min(254,u|0),j=Math.min(254,v|0),f=u-i,g=v-j,n=j*256+i;return(a[n]*(1-f)+a[n+1]*f)*(1-g)+(a[n+256]*(1-f)+a[n+257]*f)*g};
@@ -149,14 +152,14 @@ function mvt(buf){const b=new Uint8Array(buf),out=[];let p=0;const vi=()=>{let r
 const bC=new Map();function blds(x,y){const k=x+'/'+y;let o=bC.get(k);if(!o){o={d:null};o.p=fetch(`${HOST}experimental_bvmap/16/${k}.pbf`).then(r=>r.ok?r.arrayBuffer():null).then(b=>{o.d=b?mvt(b).filter(e=>e.r.length>2).map(e=>{let A=0,cx=0,cy=0;const r=e.r;for(let i=0,j=r.length-1;i<r.length;j=i++){A+=r[j][0]*r[i][1]-r[i][0]*r[j][1];cx+=r[i][0];cy+=r[i][1]}return{r:A<0?r.reverse():r,c:e.c,A:Math.abs(A/2)*(WM/65536)**2,x:cx/r.length,y:cy/r.length}}).filter(e=>e.A>12&&e.x>=0&&e.x<1&&e.y>=0&&e.y<1):[]}).catch(()=>{o.d=[]});bC.set(k,o)}return o}
 
 // ---- 地面のタイル
-const VS=`attribute vec2 aS;varying vec2 vU;varying vec3 vW;varying vec2 vS;`,PT=MOB?11000:30000;
+const VS=`attribute vec2 aS;varying vec2 vU;varying vec3 vW;varying vec2 vS;`,PT=MOB?13000:36000;
 const mk=t=>new T.ShaderMaterial({uniforms:{...U,map:{value:t}},vertexShader:VS+'void main(){vU=uv;vS=aS;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:`uniform sampler2D map;uniform vec2 uC;uniform float uR;varying vec2 vU;varying vec3 vW;varying vec2 vS;${HAZE}
  void main(){vec3 c=texture2D(map,vU).rgb;float g=dot(c,vec3(.3,.59,.11));c=mix(vec3(g),c,1.06);c=mix(c,c*c*(3.-2.*c),.25);c=mix(c,mix(vec3(.74,.73,.70),c,.35),vS.y)*vS.x;
- float d=distance(vW.xz,uC),k=step(1.,uR)*(1.-smoothstep(uR-30.,uR,d));c=mix(c,c*.30+vec3(.010,.022,.030),k);c=hz(c,vW);float e=(d-uR)/14.;c+=vec3(.55,.80,.95)*exp(-e*e)*step(1.,uR);gl_FragColor=vec4(c,1.);}`});
+ float d=distance(vW.xz,uC),k=step(1.,uR)*(1.-smoothstep(uR-30.,uR,d));c=mix(c,c*.17+vec3(.010,.020,.028),k);c=hz(c,vW);float e=(d-uR)/14.;c+=vec3(.55,.80,.95)*exp(-e*e)*step(1.,uR);gl_FragColor=vec4(c,1.);}`});
 const mkP=t=>new T.ShaderMaterial({uniforms:{...U,map:{value:t}},vertexShader:`uniform sampler2D map;uniform vec2 uC,uLo;uniform float uR,uH,uPx;varying vec3 vc;${HAZE}
  vec3 ramp(float t){vec3 a=vec3(.13,.28,.72),b=vec3(.10,.68,.78),c=vec3(.50,.83,.42),d=vec3(.97,.83,.33),e=vec3(.86,.30,.22);return t<.25?mix(a,b,t*4.):t<.5?mix(b,c,t*4.-1.):t<.75?mix(c,d,t*4.-2.):mix(d,e,min(t*4.-3.,1.));}
- void main(){vec4 w=modelMatrix*vec4(position,1.);float d=distance(w.xz,uC);float e=clamp((uR-d)/160.,0.,1.);w.y+=(1.-e)*(1.-e)*26.;vec3 c=texture2D(map,uv).rgb;c=c*1.22+.05;vec3 r=ramp(clamp((position.y-uLo.x)/(uLo.y-uLo.x),0.,1.))*(.55+.75*dot(c,vec3(.33)));vc=hz(mix(c,r,uH),w.xyz);vec4 m=viewMatrix*w;gl_Position=projectionMatrix*m;if(d>uR)gl_Position=vec4(9.,9.,9.,1.);gl_PointSize=clamp(uPx*3.4/-m.z,1.3,3.8);}`,fragmentShader:'varying vec3 vc;void main(){gl_FragColor=vec4(vc,1.);}'});
+ void main(){vec4 w=modelMatrix*vec4(position,1.);float d=distance(w.xz,uC);float e=clamp((uR-d)/160.,0.,1.);w.y+=(1.-e)*(1.-e)*26.;vec3 c=texture2D(map,uv).rgb;c=c*1.22+.05;vec3 r=ramp(clamp((position.y-uLo.x)/(uLo.y-uLo.x),0.,1.))*(.55+.75*dot(c,vec3(.33)));vc=hz(mix(c,r,uH),w.xyz);vec4 m=viewMatrix*w;gl_Position=projectionMatrix*m;if(d>uR)gl_Position=vec4(9.,9.,9.,1.);gl_PointSize=clamp(uPx*2.7/-m.z,1.2,3.4);}`,fragmentShader:'varying vec3 vc;void main(){vec2 q=gl_PointCoord-.5;if(dot(q,q)>.25)discard;gl_FragColor=vec4(vc,1.);}'});
 const grey=new T.DataTexture(new Uint8Array([92,104,84,255]),1,1);grey.needsUpdate=true;
 const an=Math.min(8,ren.capabilities.getMaxAnisotropy()),ZM=18,N=32,nodes=new Map();let frame=0;
 class Node{constructor(z,x,y){this.z=z;this.x=x;this.y=y;this.s=WM/2**z;this.X=(x/2**z-X0)*WM;this.Z=(y/2**z-Y0)*WM;this.cx=this.X+this.s/2;this.cz=this.Z+this.s/2;this.st=0;this.h=0;this.lo=0;this.seen=0;this.ch=null}
@@ -176,7 +179,7 @@ class Node{constructor(z,x,y){this.z=z;this.x=x;this.y=y;this.s=WM/2**z;this.X=(
   if(B){const f=2**(this.z-16),bxo=(this.x%f),byo=(this.y%f);for(const e of B){const cu=e.x*f-bxo,cv=e.y*f-byo;if(cu<0||cu>=1||cv<0||cv>=1)continue;const r=e.r.map(p=>[p[0]*f-bxo,p[1]*f-byo]);const c=e.c%100,hb=c==3?26+e.A*.004:c==2||c==12?Math.min(16,8+e.A*.004):e.A>400?8:5.2+((e.x*7919)%1)*2;let b=1e9;for(const p of r)b=Math.min(b,ht(p[0],p[1]));const top=b+hb;hi=Math.max(hi,top);const cl=x=>Math.min(.998,Math.max(.002,x));
     const n0=P.length/3;for(const p of r){P.push(p[0]*s,top,p[1]*s);Uv.push(cl(p[0]),1-cl(p[1]));Sh.push(1.03,0)}
     const last=r.length-1,cc=r[0][0]==r[last][0]&&r[0][1]==r[last][1]?r.slice(0,-1):r;T.ShapeUtils.triangulateShape(cc.map(p=>new T.Vector2(p[0],p[1])),[]).forEach(t=>I.push(n0+t[0],n0+t[2],n0+t[1]));
-    for(let j=0;j<cc.length;j++){const p=cc[j],w=cc[(j+1)%cc.length],ex=w[0]-p[0],ez=w[1]-p[1],l=Math.hypot(ex,ez)||1,nx=ez/l,nz=-ex/l,sh=.66+.36*Math.max(0,nx*SUN.x+nz*SUN.z),n=P.length/3;for(const[o,y,d]of[[p,b-3,.72],[w,b-3,.72],[p,top,1],[w,top,1]]){P.push(o[0]*s,y,o[1]*s);Uv.push(cl(o[0]+(cu-o[0])*.15),1-cl(o[1]+(cv-o[1])*.15));Sh.push(sh*d,1)}I.push(n,n+2,n+1,n+1,n+2,n+3)}}}
+    for(let j=0;j<cc.length;j++){const p=cc[j],w=cc[(j+1)%cc.length],ex=w[0]-p[0],ez=w[1]-p[1],l=Math.hypot(ex,ez)||1,nx=ez/l,nz=-ex/l,sh=.80+.28*Math.max(0,nx*SUN.x+nz*SUN.z),n=P.length/3;for(const[o,y,d]of[[p,b-3,.72],[w,b-3,.72],[p,top,1],[w,top,1]]){P.push(o[0]*s,y,o[1]*s);Uv.push(cl(o[0]+(cu-o[0])*.15),1-cl(o[1]+(cv-o[1])*.15));Sh.push(sh*d,1)}I.push(n,n+2,n+1,n+1,n+2,n+3)}}}
   const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('uv',new T.Float32BufferAttribute(Uv,2));G.setAttribute('aS',new T.Float32BufferAttribute(Sh,2));G.setIndex(I);
   this.im=soft?i:null;let t=grey;if(i){t=new T.DataTexture(i,256,256);t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=an;t.needsUpdate=true}this.t=t;this.m=new T.Mesh(G,mk(t));this.m.material.side=T.DoubleSide;this.m.position.set(this.X,0,this.Z);this.m.frustumCulled=false;this.m.visible=false;this.lo=lo;this.h=hi;scene.add(this.m)}
  pts(){if(this.p)return;const G=this.m.geometry,P=G.attributes.position.array,V=G.attributes.uv.array,I=G.index.array,n=PT,op=new Float32Array(n*3),ou=new Float32Array(n*2);const nb=(I.length-this.nG)/3,cum=[];let sum=0;for(let k=0;k<nb;k++){const o=this.nG+k*3,a=I[o]*3,b=I[o+1]*3,c=I[o+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2];sum+=Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx)/2;cum.push(sum)}
@@ -195,15 +198,15 @@ function tiles(){frame++;cam.updateMatrixWorld();pm.multiplyMatrices(cam.project
 // ---- カメラ
 const dir=(hd,pi,o=new T.Vector3())=>o.set(Math.sin(hd*D)*Math.cos(pi*D),Math.sin(pi*D),-Math.cos(hd*D)*Math.cos(pi*D));
 S.forEach(s=>{[s.x,s.z]=xz(s.at)});
-const key=s=>{const f=dir(s.hd,s.pi),y=H(s.x,s.z),nar=innerWidth<innerHeight?1.18:1;return{x:s.x-f.x*s.d*nar,z:s.z-f.z*s.d*nar,y:y-f.y*s.d*nar,hd:s.hd,pi:s.pi}};
+let intro=0,ready=0;const key=(s,I=0)=>{const f=dir(s.hd,s.pi+I*-6),y=H(s.x,s.z),nar=(innerWidth<innerHeight?1.18:1)*(1+I*.9);return{x:s.x-f.x*s.d*nar,z:s.z-f.z*s.d*nar,y:y-f.y*s.d*nar,hd:s.hd,pi:s.pi}};
 const ad=(a,b)=>((b-a+540)%360)-180,ease=t=>t*t*(3-2*t);
 const pos=new T.Vector3(),cur={hd:134,pi:-13};let mode='page',free={hd:0,pi:0},vel=new T.Vector3(),auto=null,w=1,h=1,snap=true,t=0,oy=0,ox=0,scanI=-1;
 {const k=key(S[0]);pos.set(k.x,k.y,k.z)}
 const size=()=>{w=innerWidth;h=$('gl').clientHeight;ren.setPixelRatio(pr);ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?58:46;U.uPx.value=h*pr/(2*Math.tan(cam.fov*D/2));cam.updateProjectionMatrix()};addEventListener('resize',size);size();
 const st=[0,0],K={},ud={v:0};
-function setScan(c,R,H2,span){U.uC.value.set(c[0],c[1]);U.uH.value=H2;U.uLo.value.set(...span);sc.to=R;if(sc.r<2||calm)sc.r=calm?R:2}const sc={r:0,to:0};
-function step(dt){t+=dt;let tg;
- if(mode=='page'){const vh=innerHeight*1.5,p=Math.min(S.length-1,Math.max(0,scrollY/vh)),i=Math.min(S.length-2,p|0),f=ease(Math.min(1,Math.max(0,(p-i-.22)/.66))),a=key(S[i]),b=key(S[i+1]),L=Math.hypot(b.x-a.x,b.z-a.z);tg={x:a.x+(b.x-a.x)*f,z:a.z+(b.z-a.z)*f,y:a.y+(b.y-a.y)*f+Math.sin(Math.PI*f)*L*.10,hd:a.hd+ad(a.hd,b.hd)*f,pi:a.pi+(b.pi-a.pi)*f+Math.sin(Math.PI*f)*3};
+function setScan(c,R,H2,span){U.uC.value.set(c[0],c[1]);U.uH.value=H2;U.uLo.value.set(...span);sc.to=R;if(sc.r<2||calm)sc.r=calm?R:2}const sc={r:0,to:0};let rT=0;
+function step(dt){t+=dt;if(!calm){if(!ready&&okc>14)ready=t;const q=ready?Math.min(1,(t-ready)/7):0;intro=(1-q)**3}let tg;
+ if(mode=='page'){const vh=innerHeight*1.5,p=Math.min(S.length-1,Math.max(0,scrollY/vh)),i=Math.min(S.length-2,p|0),f=ease(Math.min(1,Math.max(0,(p-i-.22)/.66))),a=key(S[i],i?0:intro),b=key(S[i+1]),L=Math.hypot(b.x-a.x,b.z-a.z);tg={x:a.x+(b.x-a.x)*f,z:a.z+(b.z-a.z)*f,y:a.y+(b.y-a.y)*f+Math.sin(Math.PI*f)*L*.10,hd:a.hd+ad(a.hd,b.hd)*f,pi:a.pi+(b.pi-a.pi)*f+Math.sin(Math.PI*f)*3};
   if(!calm){const s=S[Math.round(p)],o=Math.sin(t*.07)*(s.hero?5:7)*(1-Math.sin(Math.PI*f)*.8),r=Math.hypot(s.x-tg.x,s.z-tg.z),an=Math.atan2(tg.x-s.x,tg.z-s.z)-o*D;tg.x=s.x+Math.sin(an)*r;tg.z=s.z+Math.cos(an)*r;tg.hd+=o}
   const n=Math.round(p),s=S[n],nr=Math.abs(p-n)<.34;if(nr&&s.scan!=null){if(scanI!=n){scanI=n;sc.r=0;let lo=1e9,hi=-1e9;for(let k=0;k<200;k++){const a=k*2.4,r=k*4.5,y=H(s.x+Math.cos(a)*r,s.z+Math.sin(a)*r);lo=Math.min(lo,y);hi=Math.max(hi,y)}setScan([s.x,s.z],MOB?1300:1700,s.scan,[lo,Math.max(lo+30,hi)])}}else if(scanI>=0){scanI=-1;sc.to=0}
   const k=snap?1:1-Math.exp(-dt*3.2);pos.x+=(tg.x-pos.x)*k;pos.y+=(tg.y-pos.y)*k;pos.z+=(tg.z-pos.z)*k;cur.hd+=ad(cur.hd,tg.hd)*k;cur.pi+=(tg.pi-cur.pi)*k;label(n,nr&&s.pl)}
@@ -215,6 +218,7 @@ function step(dt){t+=dt;let tg;
  cam.position.copy(pos);dir(cur.hd,cur.pi,v2).add(pos);cam.lookAt(v2);dome.position.copy(pos);
  const wide=w>=800;ox+=((mode=='page'&&wide?-w*.17:0)-ox)*Math.min(1,dt*4);oy+=((mode=='page'&&!wide?h*.17:0)-oy)*Math.min(1,dt*4);cam.setViewOffset(w,h,ox,oy,w,h);
  sc.r=sc.to>sc.r?Math.min(sc.to,sc.r+dt*(120+sc.r*.75)):Math.max(sc.to,sc.r-dt*3200);U.uR.value=sc.r;
+ if(U.uH.value&&sc.to&&t-rT>.6){rT=t;const x=U.uC.value.x,z=U.uC.value.y,a=[];for(let k=0;k<260;k++){const q=k*2.4,r=k*3.6;a.push(H(x+Math.cos(q)*r,z+Math.sin(q)*r))}a.sort((p,q)=>p-q);U.uLo.value.set(a[8],Math.max(a[8]+30,a[250]))}
  $('tel').textContent=`北緯 ${lat(pos.z).toFixed(5)}　東経 ${lon(pos.x).toFixed(5)}\n対地高度 ${Math.round(pos.y-H(pos.x,pos.z))} m　方位 ${Math.round((cur.hd%360+360)%360)}°`;$('tel').style.whiteSpace='pre'}
 let lbl=-2;function label(n,on){const e=$('pt');if(!on){e.hidden=true;return}const s=S[n];v1.set(s.x,H(s.x,s.z)+6,s.z).project(cam);const x=(v1.x*.5+.5)*w,y=(-v1.y*.5+.5)*h;if(v1.z>1||x<0||x>w-60||y<100||y>h){e.hidden=true;return}e.hidden=false;if(lbl!=n){lbl=n;e.textContent=s.pl}e.style.transform=`translate(${x}px,${y-90}px)`}
 // ---- 操縦
@@ -232,14 +236,14 @@ const SG={sky(x,y,z,c,mix,ss,fb){const Y=Math.max(y,0),A=[.74,.81,.86],B=[.45,.6
  ground(t,sh,wl,c,mix){const g=t[0]*.3+t[1]*.59+t[2]*.11,F=[.74,.73,.70];for(let i=0;i<3;i++){let v=mix(g,t[i],1.06);v=mix(v,v*v*(3-2*v),.25);c[i]=mix(v,mix(F[i],v,.35),wl)*sh}},
  haze(c,d,dt,mix){const f=1-Math.exp(-((d/21000)**1.25)),k=Math.max(dt,0)**4,A=[.74,.81,.86],E=[.86,.86,.82];for(let i=0;i<3;i++)c[i]=mix(c[i],mix(A[i],E[i],k),f)},
  point(t,y,c,mix,U){const L=U.uLo.value,R=[[.13,.28,.72],[.10,.68,.78],[.50,.83,.42],[.97,.83,.33],[.86,.30,.22]],q=Math.min(3.999,Math.max(0,(y-L.x)/(L.y-L.x)*4)),j=q|0,b=.55+.25*(t[0]+t[1]+t[2]);for(let i=0;i<3;i++)c[i]=mix(t[i]*1.22+.05,mix(R[j][i],R[j+1][i],q-j)*b,U.uH.value)}};
-let sig='',sigT=0,done='';const draw=n=>{if(!soft){ren.render(scene,cam);return}const s=[pos.x|0,pos.y|0,pos.z|0,cur.hd.toFixed(1),shown.length,okc,sc.r|0,w,h,act>0].join();if(s!=sig){sig=s;sigT=n;return}if(done!=s&&n-sigT>700&&shown.length&&!act&&!q.length){done=s;const t0=performance.now();ren.render(shown,cam,U,SG);Ld.hidden=true;self.softMs=performance.now()-t0}};
+let sig='',sigT=0,done='';const draw=n=>{if(!soft){ren.render(scene,cam);return}const s=[pos.x|0,pos.y|0,pos.z|0,cur.hd.toFixed(1),shown.length,okc,sc.r|0,U.uLo.value.y|0,w,h,act>0].join();if(s!=sig){sig=s;sigT=n;return}if(done!=s&&n-sigT>700&&shown.length&&!act&&!q.length){done=s;const t0=performance.now();ren.render(shown,cam,U,SG);Ld.hidden=true;self.softMs=performance.now()-t0}};
 let last=0,slow=0,t0=performance.now(),lt=0,demOk=false;const Ld=$('load');
 addEventListener('scroll',()=>document.body.classList.toggle('low',$('company').getBoundingClientRect().top<innerHeight*.5),{passive:true});
-function tick(n){const dt=Math.min(.05,(n-last)/1000);const raw=n-last;last=n;if(mode=='page'&&$('company').getBoundingClientRect().top<-200)return;step(dt);if(n-lt>120){lt=n;tiles()}draw(n);
+function tick(n){give(soft?99:MOB?1:3);const dt=Math.min(.05,(n-last)/1000);const raw=n-last;last=n;if(mode=='page'&&$('company').getBoundingClientRect().top<-200)return;step(dt);if(n-lt>120){lt=n;tiles()}draw(n);
  if(!demOk&&H(0,0)){demOk=true;snap=true}
  if(okc>24&&act<4)Ld.hidden=true;else if(!okc&&n-t0>12000)Ld.textContent='航空写真を読み込めません。通信を確認するか、ブラウザで直接開いてください。';
  if(soft)return;if(raw>38&&raw<400)slow++;else slow=Math.max(0,slow-1);if(slow>70&&pr>.9){pr*=.82;QF*=.9;slow=0;size()}}
 const loop=n=>{requestAnimationFrame(loop);if(!window.HOLD)tick(n)};requestAnimationFrame(loop);
-window.DEMO={step,tiles,draw:()=>soft?ren.render(shown,cam,U,SG):ren.render(scene,cam),snap:()=>snap=true,stat:()=>({okc,bad,act,q:q.length,nodes:nodes.size,shown:shown.length,z:shown.reduce((a,n)=>(a[n.z]=(a[n.z]||0)+1,a),{}),b:[...bC.values()].reduce((a,o)=>a+(o.d?o.d.length:0),0),pos:pos.toArray().map(Math.round),tri:ren.info.render.triangles}),pos,free,sc};
+window.DEMO={step,tiles:()=>{give(99);tiles()},draw:()=>soft?ren.render(shown,cam,U,SG):ren.render(scene,cam),snap:()=>snap=true,stat:()=>({okc,bad,act,q:q.length,nodes:nodes.size,shown:shown.length,z:shown.reduce((a,n)=>(a[n.z]=(a[n.z]||0)+1,a),{}),b:[...bC.values()].reduce((a,o)=>a+(o.d?o.d.length:0),0),pos:pos.toArray().map(Math.round),tri:ren.info.render.triangles}),pos,free,sc};
 }}
 </script></body></html>
