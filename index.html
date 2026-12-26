@@ -14,8 +14,8 @@ button,.btn{font:500 15px/1.4 inherit;font-family:inherit;font-size:15px;color:#
 .pri{background:#fff;color:#0b1216}
 :focus-visible{outline:2px solid #6fd3ff;outline-offset:3px}[hidden]{display:none!important}
 #gl{position:fixed;inset:0;width:100%;height:100lvh;display:block;background:linear-gradient(#5f7f94,#b9c6cb 45%,#4c5a4c)}
-#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0b121673,#0b121600 22%,#0b121600 45%,#0b1216bf)}
-@media(min-width:800px){#shade{background:linear-gradient(90deg,#0b1216b3,#0b121659 34%,#0b121600 58%),linear-gradient(#0b121666,#0b121600 18%)}}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0b121659,#0b121600 18%,#0b121600 45%,#0b1216bf)}
+@media(min-width:800px){#shade{background:linear-gradient(90deg,#0b1216a6,#0b121652 32%,#0b121600 54%),linear-gradient(#0b12164d,#0b121600 15%)}}
 header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px max(4vw,20px)}
 .logo{font-weight:700;font-size:18px;letter-spacing:.06em;line-height:1.3}
 nav{display:flex;gap:28px;font-size:14px}nav a{text-decoration:none;padding:12px 0}
@@ -117,8 +117,8 @@ const scene=new T.Scene(),cam=new T.PerspectiveCamera(50,1,2,70000);
 const SUN=new T.Vector3(-.5,.62,.6).normalize(),U={uC:{value:new T.Vector2()},uR:{value:0},uH:{value:0},uLo:{value:new T.Vector2(0,200)},uPx:{value:1}};
 const HAZE=`vec3 hz(vec3 c,vec3 w){float d=distance(w,cameraPosition);float f=1.-exp(-pow(d/21000.,1.25));vec3 v=normalize(w-cameraPosition);vec3 h=mix(vec3(.74,.81,.86),vec3(.86,.86,.82),pow(max(dot(v,normalize(vec3(-.5,.1,.6))),0.),4.));return mix(c,h,f);}`;
 const dome=new T.Mesh(new T.SphereGeometry(60000,32,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*n(p);p=p*2.07+5.;a*=.5;}return s;}
-void main(){vec3 d=normalize(v);float y=max(d.y,0.);vec3 c=mix(vec3(.74,.81,.86),vec3(.42,.60,.76),smoothstep(0.,.35,y));c=mix(c,vec3(.20,.38,.60),smoothstep(.25,1.,y));c=mix(c,vec3(.86,.86,.82),pow(max(dot(normalize(vec3(d.x,.1,d.z)),normalize(vec3(-.5,.1,.6))),0.),4.)*(1.-smoothstep(0.,.3,y)));
-vec2 q=d.xz/(y+.09);float k=smoothstep(.50,.80,fb(q*vec2(.7,1.1)+3.))*smoothstep(.015,.14,y);c=mix(c,vec3(.95,.96,.97),k*.62);gl_FragColor=vec4(c,1.);}`}));scene.add(dome);
+void main(){vec3 d=normalize(v);float y=max(d.y,0.);vec3 c=mix(vec3(.74,.81,.86),vec3(.45,.66,.85),smoothstep(0.,.35,y));c=mix(c,vec3(.19,.42,.70),smoothstep(.25,1.,y));c=mix(c,vec3(.86,.86,.82),pow(max(dot(normalize(vec3(d.x,.1,d.z)),normalize(vec3(-.5,.1,.6))),0.),4.)*(1.-smoothstep(0.,.3,y)));
+vec2 q=d.xz/(y+.09);float k=smoothstep(.54,.86,fb(q*vec2(.7,1.1)+3.))*smoothstep(.015,.14,y);c=mix(c,vec3(.95,.96,.97),k*.62);gl_FragColor=vec4(c,1.);}`}));scene.add(dome);
 
 // ---- 読み込み（近い順・同時本数を制限）
 let act=0,okc=0,bad=0;const q=[];const pump=()=>{while(act<(MOB?8:12)&&q.length){let b=0;for(let i=1;i<q.length;i++)if(q[i].pri()>q[b].pri())b=i;const j=q.splice(b,1)[0];if(j.stale())j.drop();else{act++;j.run().finally(()=>{act--;pump()})}}};
@@ -126,16 +126,16 @@ const img=u=>new Promise((r,e)=>{const i=new Image();i.crossOrigin='anonymous';i
 const demC=new Map(),cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d',{willReadFrequently:true});
 function dem(z,x,y){const k=z+'/'+x+'/'+y;let o=demC.get(k);if(!o){o={d:null};o.p=img(`${HOST}dem_png/${k}.png`).then(i=>{cx.clearRect(0,0,256,256);cx.drawImage(i,0,0);const p=cx.getImageData(0,0,256,256).data,a=new Float32Array(65536);for(let n=0;n<65536;n++){const v=p[n*4]*65536+p[n*4+1]*256+p[n*4+2];a[n]=p[n*4+3]<255||v==8388608?0:(v<8388608?v:v-16777216)*.01}o.d=a}).catch(()=>{o.d=new Float32Array(65536)});demC.set(k,o)}return o}
 // ---- 色合わせ：航空写真は地域ごとに撮影時期が違うので、大まかな色は均一な衛星写真(z13)、細部は航空写真(z14-18)から取る
-const CL=32,iC=new Map(),pv=document.createElement('canvas');pv.width=pv.height=256;const px2=pv.getContext('2d',{willReadFrequently:true});
+const CL=64,iC=new Map(),pv=document.createElement('canvas');pv.width=pv.height=256;const px2=pv.getContext('2d',{willReadFrequently:true});
 const raw=(z,x,y)=>{const k=z+'/'+x+'/'+y;let o=iC.get(k);if(!o){o=img(`${HOST}seamlessphoto/${k}.jpg`).then(i=>{px2.drawImage(i,0,0,256,256);return px2.getImageData(0,0,256,256).data}).catch(()=>null);if(z<=14){iC.set(k,o);if(iC.size>420)iC.delete(iC.keys().next().value)}}return o};
-const LUT=[[4,.96],[40,1.10],[50,1.34]].map(([b,g])=>Float32Array.from({length:256},(_,i)=>255*Math.pow(Math.min(1,Math.max(0,(i-b)/255*g+.012)),.70)));
-const gradeS=o=>{const g=o[0]*.3+o[1]*.59+o[2]*.11;for(let e=0;e<3;e++)o[e]=g+(o[e]-g)*1.18;o[0]*=1.05;o[2]*=.93};
+const LUT=[[4,.90],[38,1.13],[50,1.23]].map(([b,g])=>Float32Array.from({length:256},(_,i)=>255*Math.pow(Math.min(1,Math.max(0,(i-b)/255*g+.014)),.64)));
+const gradeS=o=>{const g=o[0]*.3+o[1]*.59+o[2]*.11;for(let e=0;e<3;e++)o[e]=g+(o[e]-g)*1.18;o[0]*=1.02;o[2]*=.94};
 const lowC=new Map(),low=(x,y)=>{const k=x+'/'+y;let o=lowC.get(k);if(!o){o=(async()=>{const[p,s]=await Promise.all([raw(14,x,y),raw(13,x>>1,y>>1)]);if(!p||!s)return null;const L=new Float32Array(CL*CL*6),q=256/CL,h=q/2,t=[0,0,0];for(let j=0;j<CL;j++)for(let i=0;i<CL;i++){const n=(j*CL+i)*6;for(let b=0;b<q;b++)for(let a=0;a<q;a++){const m=((j*q+b)*256+i*q+a)*4;for(let e=0;e<3;e++)L[n+e]+=p[m+e]}for(let e=0;e<3;e++)L[n+e]/=q*q;t[0]=t[1]=t[2]=0;for(let b=0;b<h;b++)for(let a=0;a<h;a++){const m=(((y&1)*128+j*h+b)*256+(x&1)*128+i*h+a)*4;for(let e=0;e<3;e++)t[e]+=LUT[e][s[m+e]]}for(let e=0;e<3;e++)t[e]/=h*h;gradeS(t);for(let e=0;e<3;e++)L[n+3+e]=t[e]}return L})();lowC.set(k,o)}return o};
 async function photo(z,x,y){const p=await raw(z,x,y);if(!p)return null;const out=new Uint8Array(262144),t=[0,0,0];
  if(z<14){for(let j=0;j<256;j++)for(let i=0;i<256;i++){const m=(j*256+i)*4,n=((255-j)*256+i)*4;for(let e=0;e<3;e++)t[e]=LUT[e][p[m+e]];gradeS(t);for(let e=0;e<3;e++)out[n+e]=t[e]<0?0:t[e]>255?255:t[e];out[n+3]=255}return out}
  const f=2**(z-14),X=Math.floor(x/f),Y=Math.floor(y/f),nb=await Promise.all([-1,0,1].flatMap(b=>[-1,0,1].map(a=>low(X+a,Y+b))));const c0=nb[4];if(!c0)return null;
  const M=CL+2,G=new Float32Array(M*M*6);for(let j=0;j<M;j++)for(let i=0;i<M;i++){const a=i==0?0:i==M-1?2:1,b=j==0?0:j==M-1?2:1;let L=nb[b*3+a],ii=(i-1+CL)%CL,jj=(j-1+CL)%CL;if(!L){L=c0;ii=Math.min(CL-1,Math.max(0,i-1));jj=Math.min(CL-1,Math.max(0,j-1))}const s=(jj*CL+ii)*6,d=(j*M+i)*6;for(let e=0;e<6;e++)G[d+e]=L[s+e]}
- const ou=(x-X*f)/f*CL,ov=(y-Y*f)/f*CL,st=CL/f/256;for(let j=0;j<256;j++){const v=ov+(j+.5)*st+.5,vj=v|0,g=v-vj;for(let i=0;i<256;i++){const u=ou+(i+.5)*st+.5,ui=u|0,h=u-ui,q=(vj*M+ui)*6,A=(1-h)*(1-g),B=h*(1-g),C=(1-h)*g,D=h*g,m=(j*256+i)*4,n=((255-j)*256+i)*4;const at=e=>G[q+e]*A+G[q+6+e]*B+G[q+M*6+e]*C+G[q+M*6+6+e]*D;const s0=at(3),s1=at(4),s2=at(5),k=.62+(s0+s1+s2)/765*1.35;const d0=p[m]-at(0),d1=p[m+1]-at(1),d2=p[m+2]-at(2),l=d0*.3+d1*.59+d2*.11;const r0=s0+(l+(d0-l)*1.1)*k,r1=s1+(l+(d1-l)*1.1)*k,r2=s2+(l+(d2-l)*1.1)*k;out[n]=r0<0?0:r0>255?255:r0;out[n+1]=r1<0?0:r1>255?255:r1;out[n+2]=r2<0?0:r2>255?255:r2;out[n+3]=255}}
+ const ou=(x-X*f)/f*CL,ov=(y-Y*f)/f*CL,st=CL/f/256;for(let j=0;j<256;j++){const v=ov+(j+.5)*st+.5,vj=v|0,g=v-vj;for(let i=0;i<256;i++){const u=ou+(i+.5)*st+.5,ui=u|0,h=u-ui,q=(vj*M+ui)*6,A=(1-h)*(1-g),B=h*(1-g),C=(1-h)*g,D=h*g,m=(j*256+i)*4,n=((255-j)*256+i)*4;const at=e=>G[q+e]*A+G[q+6+e]*B+G[q+M*6+e]*C+G[q+M*6+6+e]*D;const s0=at(3),s1=at(4),s2=at(5),k=.62+(s0+s1+s2)/765*1.35;const d0=p[m]-at(0),d1=p[m+1]-at(1),d2=p[m+2]-at(2),l=d0*.3+d1*.59+d2*.11;const r0=s0+(l+(d0-l)*.9)*k,r1=s1+(l+(d1-l)*.9)*k,r2=s2+(l+(d2-l)*.9)*k;out[n]=r0<0?0:r0>255?255:r0;out[n+1]=r1<0?0:r1>255?255:r1;out[n+2]=r2<0?0:r2>255?255:r2;out[n+3]=255}}
  return out}
 const samp=(a,u,v)=>{u=Math.min(255,Math.max(0,u*256-.5));v=Math.min(255,Math.max(0,v*256-.5));const i=Math.min(254,u|0),j=Math.min(254,v|0),f=u-i,g=v-j,n=j*256+i;return(a[n]*(1-f)+a[n+1]*f)*(1-g)+(a[n+256]*(1-f)+a[n+257]*f)*g};
 function H(x,z){const X=x/WM+X0,Y=z/WM+Y0;for(let k=14;k>=11;k--){const n=2**k,a=X*n,b=Y*n,o=demC.get(k+'/'+(a|0)+'/'+(b|0));if(o&&o.d)return samp(o.d,a%1,b%1)}return 0}
@@ -225,7 +225,7 @@ for(const[i,v]of[['up',1],['dn',-1]]){const b=$(i);b.onpointerdown=a=>{b.setPoin
 addEventListener('keydown',e=>{if(mode!='fly')return;K[e.code]=1;if(/^Arrow/.test(e.code))e.preventDefault();if(e.code=='Escape')land()});addEventListener('keyup',e=>delete K[e.code]);addEventListener('blur',()=>{for(const k in K)delete K[k]});
 // ---- 毎フレーム
 // 予備描画用：シェーダーと同じ色計算
-const SG={sky(x,y,z,c,mix,ss,fb){const Y=Math.max(y,0),A=[.74,.81,.86],B=[.42,.60,.76],C=[.20,.38,.60],E=[.86,.86,.82],l=Math.hypot(x,.1,z)*Math.hypot(.5,.1,.6),s=Math.max((x*-.5+.01+z*.6)/l,0)**4*(1-ss(0,.3,Y)),k=ss(.5,.8,fb(x/(Y+.09)*.7+3,z/(Y+.09)*1.1+3))*ss(.015,.14,Y)*.62,W=[.95,.96,.97];for(let i=0;i<3;i++)c[i]=mix(mix(mix(mix(A[i],B[i],ss(0,.35,Y)),C[i],ss(.25,1,Y)),E[i],s),W[i],k)},
+const SG={sky(x,y,z,c,mix,ss,fb){const Y=Math.max(y,0),A=[.74,.81,.86],B=[.45,.66,.85],C=[.19,.42,.70],E=[.86,.86,.82],l=Math.hypot(x,.1,z)*Math.hypot(.5,.1,.6),s=Math.max((x*-.5+.01+z*.6)/l,0)**4*(1-ss(0,.3,Y)),k=ss(.54,.86,fb(x/(Y+.09)*.7+3,z/(Y+.09)*1.1+3))*ss(.015,.14,Y)*.62,W=[.95,.96,.97];for(let i=0;i<3;i++)c[i]=mix(mix(mix(mix(A[i],B[i],ss(0,.35,Y)),C[i],ss(.25,1,Y)),E[i],s),W[i],k)},
  ground(t,sh,wl,c,mix){const g=t[0]*.3+t[1]*.59+t[2]*.11,F=[.62,.62,.60];for(let i=0;i<3;i++){let v=mix(g,t[i],1.06);v=mix(v,v*v*(3-2*v),.25);c[i]=mix(v,mix(F[i],v,.45),wl)*sh}},
  haze(c,d,dt,mix){const f=1-Math.exp(-((d/21000)**1.25)),k=Math.max(dt,0)**4,A=[.74,.81,.86],E=[.86,.86,.82];for(let i=0;i<3;i++)c[i]=mix(c[i],mix(A[i],E[i],k),f)},
  point(t,y,c,mix,U){const L=U.uLo.value,R=[[.13,.28,.72],[.10,.68,.78],[.50,.83,.42],[.97,.83,.33],[.86,.30,.22]],q=Math.min(3.999,Math.max(0,(y-L.x)/(L.y-L.x)*4)),j=q|0,b=.55+.25*(t[0]+t[1]+t[2]);for(let i=0;i<3;i++)c[i]=mix(t[i]*1.22+.05,mix(R[j][i],R[j+1][i],q-j)*b,U.uH.value)}};
